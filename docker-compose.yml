@@ -1,0 +1,12 @@
+services:
+  openai-proxy:
+    build:
+      context: .
+    container_name: openai-proxy
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ${PRIMARY_AUTH_SOURCE_PATH:-./auth.json}:${PRIMARY_AUTH_JSON_PATH:-/auth/opencode-auth.json}:ro
+    restart: unless-stopped
