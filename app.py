@@ -72,7 +72,7 @@ def load_primary_token(include_provider_auth: bool = True) -> str:
     if path:
         try:
             auth_data = json.loads(Path(path).read_text())
-        except FileNotFoundError, json.JSONDecodeError, OSError:
+        except (FileNotFoundError, json.JSONDecodeError, OSError):
             auth_data = None
 
         if isinstance(auth_data, dict):
@@ -96,7 +96,7 @@ def get_primary_token_source(include_provider_auth: bool = True) -> str:
     if path:
         try:
             auth_data = json.loads(Path(path).read_text())
-        except FileNotFoundError, json.JSONDecodeError, OSError:
+        except (FileNotFoundError, json.JSONDecodeError, OSError):
             auth_data = None
 
         if isinstance(auth_data, dict):
@@ -122,7 +122,7 @@ def load_primary_auth() -> Dict[str, Any]:
 
     try:
         auth_data = json.loads(Path(path).read_text())
-    except FileNotFoundError, json.JSONDecodeError, OSError:
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
         return {}
 
     if not isinstance(auth_data, dict):
@@ -140,7 +140,7 @@ def save_primary_auth(auth: Dict[str, Any]) -> None:
     file_path = Path(path)
     try:
         auth_data = json.loads(file_path.read_text())
-    except FileNotFoundError, json.JSONDecodeError, OSError:
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
         auth_data = {}
 
     if not isinstance(auth_data, dict):
