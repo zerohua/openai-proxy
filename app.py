@@ -55,13 +55,19 @@ PRIMARY_CHECK_EVERY_REQUEST = (
     os.getenv("PRIMARY_CHECK_EVERY_REQUEST", "true").lower() == "true"
 )
 CODEX_OAUTH_MODELS = {
+    "gpt-5-codex",
+    "gpt-5.1-codex",
     "gpt-5.1-codex-max",
     "gpt-5.1-codex-mini",
     "gpt-5.2",
-    "gpt-5.4",
     "gpt-5.2-codex",
     "gpt-5.3-codex",
-    "gpt-5.1-codex",
+    "gpt-5.4",
+    "gpt-5.4-fast",
+    "gpt-5.4-mini",
+    "gpt-5.4-mini-fast",
+    "gpt-5.5",
+    "gpt-5.5-fast",
 }
 
 _primary_cooldown_until = 0.0
