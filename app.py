@@ -55,19 +55,11 @@ PRIMARY_CHECK_EVERY_REQUEST = (
     os.getenv("PRIMARY_CHECK_EVERY_REQUEST", "true").lower() == "true"
 )
 CODEX_OAUTH_MODELS = {
-    "gpt-5-codex",
-    "gpt-5.1-codex",
-    "gpt-5.1-codex-max",
-    "gpt-5.1-codex-mini",
     "gpt-5.2",
-    "gpt-5.2-codex",
     "gpt-5.3-codex",
-    "gpt-5.4",
-    "gpt-5.4-fast",
     "gpt-5.4-mini",
-    "gpt-5.4-mini-fast",
-    "gpt-5.5",
-    "gpt-5.5-fast",
+    "gpt-5.4",
+    "gpt-5.5"
 }
 
 _primary_cooldown_until = 0.0
@@ -764,19 +756,24 @@ def should_fallback_for_model_mismatch(
     if not isinstance(data, dict):
         return False
 
+    mismatch_phrases = (
+        "unsupported model",
+        "model not found",
+        "unknown model",
+        "does not support",
+        "not supported",
+    )
+
+    detail = data.get("detail")
+    if isinstance(detail, str) and any(
+        phrase in detail.lower() for phrase in mismatch_phrases
+    ):
+        return True
+
     err = data.get("error")
     if isinstance(err, str):
         message = err.lower()
-        return any(
-            phrase in message
-            for phrase in (
-                "unsupported model",
-                "model not found",
-                "unknown model",
-                "does not support",
-                "not supported",
-            )
-        )
+        return any(phrase in message for phrase in mismatch_phrases)
 
     if not isinstance(err, dict):
         return False
@@ -789,27 +786,9 @@ def should_fallback_for_model_mismatch(
         return True
 
     if err_type in {"model_not_found", "unsupported_model", "invalid_request_error"}:
-        return any(
-            phrase in message
-            for phrase in (
-                "unsupported model",
-                "model not found",
-                "unknown model",
-                "does not support",
-                "not supported",
-            )
-        )
+        return any(phrase in message for phrase in mismatch_phrases)
 
-    return any(
-        phrase in message
-        for phrase in (
-            "unsupported model",
-            "model not found",
-            "unknown model",
-            "does not support",
-            "not supported",
-        )
-    )
+    return any(phrase in message for phrase in mismatch_phrases)
 
 
 async def get_primary_oauth_state() -> Tuple[str, Optional[str], str]:
